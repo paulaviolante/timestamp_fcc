@@ -24,6 +24,30 @@ app.get("/api/hello", function (req, res) {
   res.json({greeting: 'hello API'});
 });
 
+// Ruta principal del API para el timestamp
+app.get('/api/:date?', function (req, res) {
+  let dateString = req.params.date;
+
+  // Si no hay parámetro usar fecha actual
+  let date = dateString ? new Date(dateString) : new Date();
+
+  // Si el parámetro es un número (timestamp)
+  if (dateString && !isNaN(dateString)) {
+    date = new Date(parseInt(dateString));
+  }
+
+  // Si la fecha no es válida
+  if (date.toString() === "Invalid Date") {
+    return res.json({ error: "Invalid Date" });
+  }
+
+  // Enviar respuesta JSON
+  res.json({
+    unix: date.getTime(),
+    utc: date.toUTCString()
+  });
+});
+
 
 
 // Listen on port set in environment variable or default to 3000
